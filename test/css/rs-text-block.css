@@ -1,0 +1,16 @@
+.rs-text-block {
+    margin-top: 30px;
+    margin-bottom: 0;
+    font-weight: 500;
+    font-size: var(--fluid-16);
+    line-height: 160%;
+}
+
+.rs-text-block h2 {
+    font-family: var(--second-family);
+    font-weight: 500;
+    font-size: var(--fluid-36);
+    line-height: 110%;
+    margin-bottom: 16px;
+    max-width: 695px;
+}

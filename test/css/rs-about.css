@@ -1,9 +1,16 @@
+.about {
+    background: var(--bg-clr-2);
+    border-radius: 30px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-right: 24px;
+    padding-left: max(16px, (100% - 1584px) / 2);
+}
+
 .about__wrapper {
     display: grid;
-    grid-template-columns: 1fr 54.5%;
-    gap: 82px;
-    -ms-flex-align: center;
-    align-items: center;
+    grid-template-columns: 1fr 56%;
+    gap: 84px;
 }
 
 .about__column {
@@ -21,15 +28,16 @@
 }
 
 .about .about-content {
+    padding: 50px 0px;
     font-weight: 500;
-    font-size: var(--fluid-5);
-    line-height: 140%;
+    font-size: var(--fluid-16);
+    line-height: 160%;
 }
 
 .about .about-content h2 {
     font-family: var(--second-family);
     font-weight: 500;
-    font-size: var(--fluid-2);
+    font-size: var(--fluid-36);
     line-height: 110%;
     margin-bottom: 16px;
 }
@@ -38,235 +46,77 @@
     margin-bottom: 8px;
 }
 
-.about .about-content span {
-    display: inline-block;
-    font-family: var(--second-family);
-    font-weight: 500;
-    font-size: var(--fluid-6);
-    border-radius: 100px;
-    padding: 0.5em 1em;
-    background: var(--bg-clr-2);
-    margin-bottom: 16px;
-}
-
 .about .about-content blockquote {
-    position: relative;
-    margin-top: 24px;
-    margin-bottom: 24px;
+    background: var(--bg-clr-3);
+    border-left: 5px solid var(--primary-clr);
+    padding: 20px 25px;
     border-radius: 15px;
-    padding: 24px 169px 24px 24px;
-    background: var(--bg-clr-2);
-    font-family: var(--second-family);
-    font-weight: 500;
-    line-height: 127%;
-    font-size: var(--fluid-6);
-}
-
-.about .about-content blockquote::after {
-    content: url("../img/icon_d.png");
-    position: absolute;
-    bottom: -21px;
-    right: 0;
-}
-
-.about .about-adv {
-    padding-top: 25px;
-    column-count: 2;
-    column-gap: 32px;
-}
-
-.about .about-adv__item {
-    --clr-1: #fff;
-    break-inside: avoid-column;
-    background: var(--clr-1);
-    border-radius: var(--main-chamfer);
-    padding: 32px 24px 24px 24px;
-    position: relative;
-    margin-bottom: 16px;
-    font-weight: 500;
-    font-size: var(--fluid-6);
-    line-height: 140%;
-}
-
-.about .about-adv__item:nth-child(2) {
-    --clr-1: #fd4b12;
-    color: #fff;
-}
-
-.about .about-adv__item:nth-child(4) {
-    --clr-1: #fed486;
-}
-
-.about .about-adv__item:nth-child(6) {
-    --clr-1: #75924d;
-    color: #fff;
-}
-
-.about .about-adv__item h3 {
-    font-family: var(--second-family);
-    font-weight: 600;
-    font-size: var(--fluid-4);
-    line-height: 120%;
-    margin-bottom: 8px;
-}
-
-.about .about-adv__item::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    display: inline-block;
-    border-radius: 50%;
-    background: #f5f5ef;
-    position: absolute;
-    top: 8px;
-    right: 8px;
+    margin-top: 16px;
 }
 
 .about .about-media {
     position: relative;
 }
 
-.about .about-media > img {
-    border-radius: 30px;
+.about .about-media > img,
+.about .about-media > video {
+    border-radius: 15px;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+.about .about-media__sound {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-clr) url("../img/icons/video-sound-circle.svg") center no-repeat;
+    color: #fff;
+    cursor: pointer;
+}
+
+.about .about-media__sound:not([hidden]) {
+    display: grid;
+    place-items: center;
+}
+
+.about .about-media__sound:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.about .about-media__sound[aria-pressed=false] .about-media__sound-on, .about .about-media__sound[aria-pressed=true] .about-media__sound-off {
+    display: none;
+}
+
+.about .about-media__sound-off {
+    transform: translate(-0.5px, 0.5px);
+}
+
 .rs-about {
-    position: relative;
-    z-index: 2;
-}
-
-.rs-about__wrapper {
-    position: relative;
-    padding: 0px 47px;
-}
-
-.rs-about__bg1 {
-    position: absolute;
-    right: -195px;
-    top: -130px;
-}
-
-.rs-about__bg2 {
-    position: absolute;
-    left: -194px;
-    bottom: -66px;
-}
-
-.rs-about__bg3 {
-    position: absolute;
-    left: -195px;
-    top: -195px;
-}
-
-.rs-about__bg4 {
-    position: absolute;
-    right: -194px;
-    bottom: -106px;
-}
-
-.rs-about__bg5 {
-    position: absolute;
-    left: -195px;
-    top: -220px;
-}
-
-.rs-about__bg6 {
-    position: absolute;
-    right: -194px;
-    bottom: -216px;
-}
-
-.rs-about_2 .rs-about__wrapper {
-    padding: 0;
-}
-
-.rs-about_2 .about__wrapper {
-    grid-template-columns: 1fr 49%;
-    gap: 80px;
-    -ms-flex-align: start;
-    align-items: start;
-}
-
-@media (min-width: 1023.98px) {
-    .about .about-adv__item:first-child {
-        margin-top: -30px;
-    }
-}
-
-@media (max-width: 1562px) {
-    .rs-about__wrapper {
-        padding: 0;
-    }
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 @media (max-width: 1399.98px) {
     .about__wrapper {
         gap: 24px;
     }
-
-    .rs-about_2 .about__wrapper {
-        gap: 24px;
-    }
 }
 
 @media (max-width: 1023.98px) {
+    .about {
+        padding-left: max(16px, (100% - 768px) / 2);
+    }
+
     .about__wrapper {
         grid-template-columns: 1fr;
-        gap: 42px;
     }
 
     .about_rev .about__wrapper {
         grid-template-columns: 1fr;
-    }
-
-    .rs-about__bg1 {
-        display: none;
-    }
-
-    .rs-about__bg2 {
-        display: none;
-    }
-
-    .rs-about__bg3 {
-        display: none;
-    }
-
-    .rs-about__bg4 {
-        display: none;
-    }
-
-    .rs-about__bg5 {
-        display: none;
-    }
-
-    .rs-about__bg6 {
-        display: none;
-    }
-
-    .rs-about_2 .about__wrapper {
-        grid-template-columns: 1fr;
-        gap: 42px;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .about .about-content blockquote {
-        padding: 24px;
-    }
-
-    .about .about-content blockquote::after {
-        content: "";
-        display: none;
-    }
-
-    .about .about-adv {
-        column-gap: 16px;
-    }
-
-    .about .about-adv__item {
-        padding: 32px 8px 24px 8px;
     }
 }

@@ -1,0 +1,134 @@
+.partners {
+    position: relative;
+}
+
+.partners__head {
+    margin-bottom: 35px;
+}
+
+.partners .partners-slider {
+    --partners-card-ratio: 1.792;
+    position: relative;
+}
+
+.partners .partners-slider__slide {
+    aspect-ratio: var(--partners-card-ratio);
+}
+
+.partners .partners-slider__nav {
+    margin-top: 35px;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
+}
+
+.partners-card {
+    height: 100%;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 6px;
+    border: 4px solid var(--border-clr);
+    border-radius: var(--main-chamfer);
+    overflow: hidden;
+}
+
+.partners-card img {
+    max-width: 100%;
+    max-height: 100%;
+    transition: transform var(--animation-duration) var(--timing-func);
+}
+
+.pst-gallery {
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+}
+
+.pst-gallery__slider {
+    height: 100%;
+}
+
+.pst-gallery__swiper {
+    height: 100%;
+}
+
+.pst-gallery__slide {
+    height: 100%;
+}
+
+.pst-gallery__nav {
+    position: absolute;
+    z-index: 2;
+    bottom: 13px;
+    right: 16px;
+}
+
+.pst-gallery .pst-slide {
+    position: relative;
+    height: 100%;
+}
+
+.pst-gallery .pst-slide__photo {
+    position: relative;
+}
+
+.pst-gallery .pst-slide__photo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+}
+
+.rs-partners {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.rs-partners__wrapper {
+    border-radius: 30px;
+    padding: 24px;
+    background: var(--bg-clr-3);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.rs-partners__column {
+    min-width: 0;
+}
+
+@media (min-width: 1023.98px) {
+    .pst-gallery .pst-slide__photo {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .pst-gallery .pst-slide__photo {
+        padding-bottom: 94%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pst-gallery .pst-slide__photo {
+        border-radius: 20px;
+        overflow: hidden;
+    }
+}
+
+@media (any-hover: hover) {
+    .partners-card:hover img {
+        transform: scale(1.1);
+    }
+}

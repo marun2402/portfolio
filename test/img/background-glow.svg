@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780.5" height="1780.5" viewBox="0 0 1780.5 1780.5">
+  <defs>
+    <filter id="blur" x="0" y="0" width="1780.5" height="1780.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="250"/>
+    </filter>
+  </defs>
+  <circle cx="890.25" cy="890.25" r="390.188" fill="#FF2829" filter="url(#blur)"/>
+</svg>

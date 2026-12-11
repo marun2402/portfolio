@@ -1,84 +1,97 @@
 .billboard {
+    --billboard-shift: 100px;
     position: relative;
+    -webkit-clip-path: inset(0);
+    clip-path: inset(0);
 }
 
-.billboard__background {
-    position: relative;
-    position: absolute;
-    inset: 0;
+.billboard::before {
+    content: "";
+    position: fixed;
+    inset-block: calc(-1 * var(--billboard-shift));
+    right: 0;
+    width: min(100%, 1216px);
+    background: var(--billboard-image) right center no-repeat;
+    pointer-events: none;
 }
 
-.billboard__background > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+@supports (view-timeline-name: --billboard-view) and (animation-timeline: --billboard-view) {
+    .billboard {
+        view-timeline-name: --billboard-view;
+    }
+
+    .billboard::before {
+        animation: billboard-parallax auto linear both;
+        animation-timeline: --billboard-view;
+    }
 }
 
 .billboard__wrapper {
     position: relative;
+    padding: 60px 0px;
+    display: grid;
+    place-content: center start;
 }
 
-.billboard__wrapper::after {
-    content: url("../img/leaf_bg_2.png");
-    position: absolute;
-    bottom: -5px;
-    right: 0;
+.billboard-content {
+    color: var(--txt-clr-2);
+    max-width: 745px;
 }
 
-.billboard .billboard-picture {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-}
-
-.billboard .billboard-content {
-    position: relative;
-    z-index: 2;
+.billboard-content h2 {
     font-family: var(--second-family);
     font-weight: 500;
-    font-size: var(--fluid-10);
-    line-height: 115%;
-    color: #000;
+    font-size: var(--fluid-48);
+    line-height: 110%;
+    margin-bottom: 18px;
+}
+
+.billboard-content h2 span {
+    color: var(--primary-clr);
+}
+
+.billboard-content p {
+    font-weight: 500;
+    font-size: var(--fluid-20);
+    line-height: 130%;
+}
+
+@keyframes billboard-parallax {
+    from {
+        transform: translateY(var(--billboard-shift));
+    }
+
+    to {
+        transform: translateY(calc(-1 * var(--billboard-shift)));
+    }
 }
 
 .rs-billboard {
+    --glow-x: -1.6%;
+    --glow-y: 8%;
+    --glow-size: 1780.5px;
+    --glow-opacity: 0.8;
+    margin-top: 0;
     margin-bottom: 0;
 }
 
-@media (min-width: 767.98px) {
-    .billboard__background {
-        display: none;
-    }
-
-    .billboard__wrapper {
-        border-radius: 30px;
-        background-color: #f5eada;
-        background-image: url("../img/leaf_bg_1.png");
-        background-position: 0 0;
-        background-repeat: no-repeat;
-        display: grid;
-        -ms-flex-align: center;
-        align-items: center;
-        min-height: 375px;
-    }
-
-    .billboard .billboard-content {
-        max-width: 55%;
-    }
+.rs-billboard_2 {
+    --glow-x: 74.5%;
+    --glow-y: 64%;
+    --glow-size: 1753px;
+    --glow-opacity: 0.5;
 }
 
-@media (max-width: 767.98px) {
-    .billboard__wrapper {
-        padding-top: 24px;
-        padding-bottom: 24px;
-        min-height: 445px;
-    }
+.rs-billboard_3 {
+    --glow-x: 72.45%;
+    --glow-y: 0%;
+    --glow-size: 1950px;
+}
 
-    .billboard__wrapper::after {
-        display: none;
-    }
-
-    .billboard .billboard-picture {
-        display: none;
+@media (prefers-reduced-motion: reduce) {
+    .billboard::before {
+        position: absolute;
+        inset-block: 0;
+        animation: none;
     }
 }
