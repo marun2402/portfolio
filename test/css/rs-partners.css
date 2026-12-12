@@ -42,6 +42,7 @@
 .partners-card img {
     max-width: 100%;
     max-height: 100%;
+    object-fit: contain;
     transition: transform var(--animation-duration) var(--timing-func);
 }
 
@@ -114,9 +115,21 @@
     }
 }
 
+@media (min-width: 1399.98px) {
+    .rs-partners__column:first-child {
+        padding-left: 36px;
+        padding-top: 36px;
+        padding-bottom: 14px;
+    }
+}
+
 @media (max-width: 1023.98px) {
     .pst-gallery .pst-slide__photo {
         padding-bottom: 94%;
+    }
+
+    .rs-partners__wrapper {
+        grid-template-columns: 1fr;
     }
 }
 

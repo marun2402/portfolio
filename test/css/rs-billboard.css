@@ -56,6 +56,10 @@
     line-height: 130%;
 }
 
+.billboard-content .btn-color {
+    margin-top: 11px;
+}
+
 @keyframes billboard-parallax {
     from {
         transform: translateY(var(--billboard-shift));

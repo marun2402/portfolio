@@ -17,21 +17,6 @@
     min-height: 294px;
 }
 
-.benefit__item:nth-child(even) .benefit-card {
-    -ms-flex-align: end;
-    align-items: end;
-}
-
-.benefit__item:nth-child(even) .benefit-card__img {
-    bottom: auto;
-    top: -37px;
-}
-
-.benefit__item:nth-child(4) .benefit-card__img, .benefit__item:nth-child(5) .benefit-card__img {
-    left: auto;
-    right: 0;
-}
-
 .benefit-card {
     height: 100%;
     background: var(--bg-clr-3);
@@ -63,9 +48,32 @@
     margin-bottom: 30px;
 }
 
+@media (min-width: 1023.98px) {
+    .benefit__item:nth-child(even) .benefit-card {
+        -ms-flex-align: end;
+        align-items: end;
+    }
+
+    .benefit__item:nth-child(even) .benefit-card__img {
+        bottom: auto;
+        top: -37px;
+    }
+
+    .benefit__item:nth-child(4) .benefit-card__img, .benefit__item:nth-child(5) .benefit-card__img {
+        left: auto;
+        right: 0;
+    }
+}
+
 @media (max-width: 1023.98px) {
     .benefit__items {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .benefit__item {
+        min-height: 244px;
     }
 }
 

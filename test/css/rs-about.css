@@ -31,7 +31,7 @@
     padding: 50px 0px;
     font-weight: 500;
     font-size: var(--fluid-16);
-    line-height: 160%;
+    line-height: 163%;
 }
 
 .about .about-content h2 {
@@ -39,7 +39,7 @@
     font-weight: 500;
     font-size: var(--fluid-36);
     line-height: 110%;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 .about .about-content p:not(:last-child) {
@@ -110,6 +110,7 @@
 @media (max-width: 1023.98px) {
     .about {
         padding-left: max(16px, (100% - 768px) / 2);
+        padding-right: max(16px, (100% - 768px) / 2);
     }
 
     .about__wrapper {
@@ -118,5 +119,9 @@
 
     .about_rev .about__wrapper {
         grid-template-columns: 1fr;
+    }
+
+    .about .about-content {
+        padding: 24px 0px;
     }
 }
