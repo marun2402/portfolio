@@ -24,6 +24,15 @@
     margin-top: 24px;
 }
 
+.news__footer[hidden] {
+    display: none;
+}
+
+.news__more-button:focus-visible {
+    outline: 2px solid var(--primary-clr);
+    outline-offset: 3px;
+}
+
 .news__items {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
